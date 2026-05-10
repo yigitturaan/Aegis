@@ -1,0 +1,22 @@
+AEGIS Protocol — Devnet Deployment Log
+======================================
+
+Date: 2026-05-10
+Network: Devnet (https://api.devnet.solana.com)
+
+Program ID: DFnMWJq8pZAfTivpnJmNWNq3m95MZR5vGvQPbrSfYaSA
+Deploy TX: 3SKReHvCnhuoNfvCV8b3d1WU5fmYujNrSNoTV2Yoeap1ud6pmx8b5k3ugbWFa3fh85KCQ6pdTV51BQ3CVJt3AVG5
+Deploy Slot: 460287092
+Program Data: CahSNA3QzzPxp5DmsgHorcbyh1MXjJ94DuhxERXi9aP8
+Authority: GQH3xCzcNEoxDQX1ZDeBcijDohfYfa919z5keX5y6LW1
+Data Length: 489816 bytes
+Program Balance: 3.41032344 SOL
+
+IDL Account: 9vrRKYGAou5rXYBL9orDxM8M3eN9QrAodK4kCMNxYyDD
+
+Initialize TX: 46Hriag6TnKa7i7jKMEBR6wvA6rXM38y7gJa2FKockqRDeHtxpzWJULZ5AuAY4s6RsKUJAoV69aeBFQgfugwx6qZ
+Protocol PDA: 5cn9LVx8GQ64RVr1K9AeL1AFXJbhutcffXS2vBShVUeP
+Protocol Vault PDA: Bcw3AafD8Jy9nLW8Aq9v8y5Pc3PsqPN6aurrok2QTV6h
+Admin/Treasury: GQH3xCzcNEoxDQX1ZDeBcijDohfYfa919z5keX5y6LW1
+Min Stake: 2,000,000,000 lamports (2 SOL)
+Fee BPS: 5 (0.05%)
