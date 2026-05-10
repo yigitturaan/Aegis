@@ -28,3 +28,8 @@ test-ledger/
 
 # Claude
 .claude/
+
+# Research files
+arxiv_*.txt
+colosseum-meta-analiz.md
+solana-ecosystem-rapor.md
