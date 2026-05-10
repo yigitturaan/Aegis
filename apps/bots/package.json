@@ -1,0 +1,25 @@
+{
+  "name": "@aegis-protocol/bots",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "honest": "npx ts-node --skip-project src/honest-bot.ts",
+    "liar": "npx ts-node --skip-project src/liar-bot.ts",
+    "yield": "npx ts-node --skip-project src/yield-bot.ts",
+    "manip": "npx ts-node --skip-project src/manip-bot.ts",
+    "all": "npx ts-node --skip-project src/index.ts",
+    "seed": "npx ts-node --skip-project src/seed-bots.ts"
+  },
+  "dependencies": {
+    "@aegis-protocol/sdk": "workspace:*",
+    "@coral-xyz/anchor": "^0.30.1",
+    "@solana/spl-token": "^0.4.6",
+    "@solana/web3.js": "^1.95.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
