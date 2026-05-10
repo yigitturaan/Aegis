@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Solana wallet adapter overrides */
+.wallet-adapter-button {
+  font-family: var(--font-mono), monospace !important;
+  font-size: 0.75rem !important;
+  background: #151b23 !important;
+  border: 1px solid #1f2933 !important;
+  border-radius: 4px !important;
+}
+.wallet-adapter-button:hover {
+  background: #1f2933 !important;
+}
+.wallet-adapter-modal-wrapper {
+  font-family: var(--font-mono), monospace !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2933;
+  border-radius: 3px;
+}
+
+/* Glow animation */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
