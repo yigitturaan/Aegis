@@ -1,0 +1,30 @@
+# Rust / Anchor
+target/
+.anchor/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Next.js
+.next/
+
+# Test
+coverage/
+
+# Env
+.env
+.env.local
+
+# Bot keypairs
+apps/bots/keys/
+
+# Solana test validator
+test-ledger/
+
+# OS
+.DS_Store
+
+# Claude
+.claude/

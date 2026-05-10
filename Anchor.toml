@@ -1,0 +1,25 @@
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+aegis = "DFnMWJq8pZAfTivpnJmNWNq3m95MZR5vGvQPbrSfYaSA"
+
+[programs.devnet]
+aegis = "DFnMWJq8pZAfTivpnJmNWNq3m95MZR5vGvQPbrSfYaSA"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/aegis-dev.json"
+
+[scripts]
+test = "npx ts-mocha -p ./tests/tsconfig.json -t 1000000 tests/**/*.spec.ts"
+
+[[test.validator.account]]
+address = "syu17MdK1cv6NaLBZMBF5MwidUJzbEena5PY9WoXUa7"
+filename = "tests/fixtures/pyth-mock.json"
