@@ -1,6 +1,6 @@
 <div align="center">
   
-# 🛡️ AEGIS Protocol
+# AEGIS Protocol
 
 **Pre-execution claim verification and escrow protection for AI agents on Solana.**
 
