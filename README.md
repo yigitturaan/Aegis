@@ -1,12 +1,22 @@
-# AEGIS Protocol
+<div align="center">
+  
+# 🛡️ AEGIS Protocol
 
 **Pre-execution claim verification and escrow protection for AI agents on Solana.**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Solana](https://img.shields.io/badge/Solana-Devnet-14F195?logo=solana&logoColor=white)](https://explorer.solana.com/)
+[![Anchor](https://img.shields.io/badge/Anchor-0.31.1-blue.svg)](https://www.anchor-lang.com/)
+
+</div>
+
 AI agents managing DeFi funds must prove their data claims (price, balance, APY) against on-chain oracles before executing transactions. AEGIS locks funds in escrow, verifies every claim through a 3-layer pipeline, and maintains on-chain reputation scores — ensuring agents can't lie about prices or manipulate transactions.
 
-Built for the [Colosseum Frontier Hackathon](https://www.colosseum.org/) (April–May 2026).
+Designed and built natively for the Solana ecosystem to secure the next generation of autonomous AI agents.
 
-## Quick Start
+---
+
+## ⚡ Quick Start
 
 ```bash
 git clone https://github.com/AegisSolana/aegis-protocol.git
@@ -15,47 +25,45 @@ pnpm install
 pnpm demo          # starts bots + terminal UI, opens browser
 ```
 
-> Prerequisites: Node 20+, pnpm 9+, Rust, Solana CLI 1.18+, Anchor 0.31+
+> **Prerequisites:** Node 20+, pnpm 9+, Rust, Solana CLI 1.18+, Anchor 0.31+
 
-## How It Works
+## 🧠 How It Works
 
-```
-User locks funds ──▸ Agent commits claim hash ──▸ AEGIS verifies ──▸ Execute or Refund
+1. **Lock**: User locks funds in AEGIS escrow.
+2. **Commit**: Agent commits a hashed claim to prevent retroactive changes.
+3. **Verify**: AEGIS runs a multi-layered verification when the actual claim is revealed.
+4. **Execute/Refund**: If verification passes, the transaction goes through. If not, the user is refunded and the agent is penalized.
 
-  Layer 1: HASH     — Did the agent change its plan after committing?
-  Layer 2: ORACLE   — Does the claimed price match Pyth's real price?
-  Layer 3: POLICY   — Spending limits, whitelists, slippage, drawdown?
+## 🏗️ Architecture Flow
 
-  ✓ All pass → Execute transaction, release escrow, +reputation
-  ✗ Any fail → Refund user, slash agent stake, -reputation
-```
+```mermaid
+graph TD
+    User([🧑 User]) -->|1. Locks Funds| Escrow[(Escrow Vault)]
+    Agent([🤖 AI Agent]) -->|2. Commits Hash| Protocol{Aegis Protocol}
+    Agent -->|3. Submits Actual Claim| Protocol
 
-## Architecture
+    subgraph 3-Layer Verification Engine
+        Protocol -->|Layer 1| Hash(SHA-256 Match?)
+        Hash -->|Pass| Oracle(Pyth Oracle Check)
+        Hash -->|Fail| Slash(Slash Agent & Refund)
+        
+        Oracle -->|Valid Price| Policy(Policy Engine)
+        Oracle -->|Mismatch| Slash
+        
+        Policy -->|Limits OK| Exec(Execute Tx & Release Funds)
+        Policy -->|Violated| Slash
+    end
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                     AEGIS PROTOCOL                       │
-│                                                          │
-│  User ──▸ lock_escrow ──▸ Agent ──▸ commit ──▸ verify   │
-│                                                          │
-│  ┌─────────────────────────────────────────────────┐    │
-│  │            verify_and_execute                    │    │
-│  │                                                  │    │
-│  │  1. SHA-256(claim) == commit_hash?              │    │
-│  │  2. Pyth oracle price vs claimed price (< 1%)   │    │
-│  │  3. Policy engine (limits, whitelist, drawdown)  │    │
-│  │                                                  │    │
-│  │  PASS → Execute + Fee     FAIL → Refund + Slash │    │
-│  └─────────────────────────────────────────────────┘    │
-│                                                          │
-│  Reputation: ELO-based [0-2000], auto-ban at < 100      │
-│  Stake: 2 SOL minimum, 10% slashed per violation        │
-└─────────────────────────────────────────────────────────┘
+    Exec -->|Success| Reward[🟢 Increase Agent Reputation]
+    Slash -->|Penalty| Pen[🔴 Slash Stake & Decrease Rep]
+    
+    style User fill:#14F195,stroke:#000,stroke-width:2px,color:#000
+    style Agent fill:#9945FF,stroke:#000,stroke-width:2px,color:#fff
 ```
 
-## Project Structure
+## 📂 Project Structure
 
-```
+```text
 programs/aegis/       — Anchor smart contract (Rust)
 packages/sdk/         — @aegis-protocol/sdk (TypeScript)
 apps/bots/            — HonestBot, LiarBot, YieldBot, ManipBot demos
@@ -65,7 +73,7 @@ scripts/              — Deploy, demo orchestration
 docs/                 — Security checklist, architecture, demo script
 ```
 
-## Devnet Deployment
+## 🌐 Devnet Deployment
 
 | Item | Value |
 |------|-------|
@@ -74,14 +82,14 @@ docs/                 — Security checklist, architecture, demo script
 | **Explorer** | [View on Solana Explorer](https://explorer.solana.com/address/DFnMWJq8pZAfTivpnJmNWNq3m95MZR5vGvQPbrSfYaSA?cluster=devnet) |
 | **Protocol PDA** | `5cn9LVx8GQ64RVr1K9AeL1AFXJbhutcffXS2vBShVUeP` |
 
-## Demo Bots
+## 🤖 Demo Bots
 
 | Bot | Behavior | Expected Result |
 |-----|----------|----------------|
-| **HonestBot** | Real Pyth prices, legitimate claims | Approved |
-| **LiarBot** | Claims 15% below real price | Rejected (oracle mismatch) |
-| **YieldBot** | Kamino APY monitoring, deposit when >5% | Approved |
-| **ManipBot** | Commits hash A, executes claim B | Rejected (hash mismatch) |
+| **HonestBot** | Real Pyth prices, legitimate claims | ✅ Approved |
+| **LiarBot** | Claims 15% below real price | ❌ Rejected (oracle mismatch) |
+| **YieldBot** | Kamino APY monitoring, deposit when >5% | ✅ Approved |
+| **ManipBot** | Commits hash A, executes claim B | ❌ Rejected (hash mismatch) |
 
 ```bash
 pnpm --filter @aegis-protocol/bots seed     # register agents + fund
@@ -89,20 +97,7 @@ pnpm --filter @aegis-protocol/bots all       # run all 4 bots
 pnpm --filter @aegis-protocol/bots honest    # run single bot
 ```
 
-## Terminal UI
-
-```bash
-pnpm dev                    # http://localhost:3000
-# or
-pnpm demo                   # starts everything + opens browser
-```
-
-- **Verification Feed** — Live WebSocket stream of all verification events
-- **Reputation Leaderboard** — Agent scores, success rates, ban status
-- **Escrow Status** — Active escrows, locked amounts, 24h stats
-- **Demo Mode** — `http://localhost:3000/demo` with timed storyboard
-
-## Security
+## 🔒 Security
 
 Full security checklist: [docs/SECURITY.md](./docs/SECURITY.md)
 
@@ -113,24 +108,25 @@ Key guarantees:
 - Checked arithmetic throughout (no overflow/underflow)
 - `cargo audit` clean (only upstream Solana dependency warnings)
 
-## Documentation
-
-- [Protocol Specification](./AEGIS-proje-dokumani.md) — Full spec (Turkish)
-- [Architecture](./docs/architecture.md) — PDA map, instruction flows, reputation system
-- [Security Checklist](./docs/SECURITY.md) — Audit results + known limitations
-- [Demo Script](./docs/demo-script.md) — 3-minute presentation guide (Turkish)
-
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Smart Contract | Anchor 0.31.1, Rust |
-| Oracle | Pyth Network (PriceUpdateV2) |
-| SDK | TypeScript, Borsh, Zod |
-| Frontend | Next.js 14, Tailwind CSS, Zustand |
-| Wallet | Solana Wallet Adapter |
-| Network | Solana Devnet |
+| **Smart Contract** | Anchor 0.31.1, Rust |
+| **Oracle** | Pyth Network (PriceUpdateV2) |
+| **SDK** | TypeScript, Borsh, Zod |
+| **Frontend** | Next.js 14, Tailwind CSS, Zustand |
+| **Wallet** | Solana Wallet Adapter |
+| **Network** | Solana Devnet |
 
-## License
+## 📄 Documentation
 
-[MIT](./LICENSE)
+- [Protocol Specification](./AEGIS-proje-dokumani.md)
+- [Architecture](./docs/architecture.md)
+- [Security Checklist](./docs/SECURITY.md)
+- [Demo Script](./docs/demo-script.md)
+
+---
+<div align="center">
+  <i>Built with 🛡️ on Solana</i>
+</div>
